@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Script de téléchargement et d'extraction de la dernière version Nightly de Moonlight pour Windows x64.
 .DESCRIPTION
@@ -19,13 +19,17 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $NightlyPageUrl = "https://nightly.link/moonlight-stream/moonlight-qt/workflows/build/master"
 
+# Force l'encodage UTF-8 pour la console, sinon les caractères accentués
+# s'affichent mal selon le codepage par défaut du terminal (notamment sous Windows PowerShell 5.1).
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host " Moonlight Nightly Downloader (Windows x64)" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 
 # Step 1: Récupération de la page nightly.link
-Write-Host "[1/4] Recherche de la dernière version nightly..." -ForegroundColor Yellow
+Write-Host "[1/5] Recherche de la dernière version nightly..." -ForegroundColor Yellow
 try {
     $webContent = Invoke-RestMethod -Uri $NightlyPageUrl -Headers @{ "User-Agent" = "Mozilla/5.0" }
 } catch {
@@ -139,7 +143,7 @@ if (Test-Path $exePath) {
         Write-Host "[4/5] Moonlight.exe est prêt dans : $exePath" -ForegroundColor Yellow
     }
 } else {
-    Write-Host "[ATTENTION] Moonlight.exe non trouvé après extraction." -ForegroundColor Warning
+    Write-Host "[ATTENTION] Moonlight.exe non trouvé après extraction." -ForegroundColor Yellow
 }
 
 Write-Host ""
